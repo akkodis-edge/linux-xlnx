@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * dts file for Xilinx ZynqMP ZCU106
+ *
+ * (C) Copyright 2016, Xilinx, Inc.
+ *
+ * Michal Simek <michal.simek@xilinx.com>
+ */
+
+/dts-v1/;
+
+#include "ftkn-zynqmp.dtsi"
+
+/ {
+	model = "LTKN MLU";
+	compatible = "xlnx,ftkn-zynqmp-mlu", "xlnx,zynqmp";
+    aliases {
+        usb0 = &usb0;
+    };
+	
+	usb_gtclk: usb_gtclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <100000000>;
+	};
+};
+
+&usb0 {
+	status = "okay";
+	pinctrl-names = "default";
+	xlnx,tz-nonsecure = <0x0>;
+	pinctrl-0 = <&pinctrl_usb0_default>;
+	phy-names = "usb2-phy";
+	phys = <&usbphy0>;
+};
+
+&dwc3_0 {
+	status = "okay";
+	dr_mode = "peripheral";
+	snps,usb3_lpm_capable;
+	maximum-speed = "high-speed";
+};
+
+&psgtr {
+	status = "disabled";
+	clocks = <&usb_gtclk>;
+	clock-names = "ref0";
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <100000>;
+	pinctrl-names = "default", "gpio";
+	pinctrl-0 = <&pinctrl_i2c0_default>;
+	pinctrl-1 = <&pinctrl_i2c0_gpio>;
+	rtcx: pcf8563@51 {
+		reg = <0x51>;
+		compatible = "nxp,pcf8563";
+	};
+};

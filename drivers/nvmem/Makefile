@@ -83,3 +83,5 @@ obj-$(CONFIG_XLNX_SEC_CFG)		+= nvmem_xlnx_secure_config.o
 nvmem_xlnx_secure_config-y		:= xlnx_secure_config.o
 obj-$(CONFIG_NVMEM_QORIQ_EFUSE)		+= nvmem-qoriq-efuse.o
 nvmem-qoriq-efuse-y			:= qoriq-efuse.o
+obj-$(CONFIG_NVMEM_23LCV512) += nvram-23lcv512.o
+nvram-23lcv512-y			:= nvram-23lcv512.o

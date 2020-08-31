@@ -75,3 +75,5 @@ obj-$(CONFIG_NVMEM_ZYNQMP)		+= nvmem_zynqmp_nvmem.o
 nvmem_zynqmp_nvmem-y			:= zynqmp_nvmem.o
 obj-$(CONFIG_XLNX_SEC_CFG)		+= nvmem_xlnx_secure_config.o
 nvmem_xlnx_secure_config-y		:= xlnx_secure_config.o
+obj-$(CONFIG_NVMEM_23LCV512) += nvram-23lcv512.o
+nvram-23lcv512-y			:= nvram-23lcv512.o

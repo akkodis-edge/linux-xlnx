@@ -30,19 +30,19 @@
 	pinctrl-names = "default";
 	xlnx,tz-nonsecure = <0x0>;
 	pinctrl-0 = <&pinctrl_usb0_default>;
-	phy-names = "usb2-phy";
-	phys = <&usbphy0>;
+	phy-names = "usb3-phy";
+	phys = <&psgtr 0 PHY_TYPE_USB3 0 0>;
 };
 
 &dwc3_0 {
 	status = "okay";
 	dr_mode = "peripheral";
 	snps,usb3_lpm_capable;
-	maximum-speed = "high-speed";
+	maximum-speed = "super-speed";
 };
 
 &psgtr {
-	status = "disabled";
+	status = "okay";
 	clocks = <&usb_gtclk>;
 	clock-names = "ref0";
 };
